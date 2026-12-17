@@ -13,6 +13,8 @@
     "README.md",
     "index.js",
     "cjs/",
+    "DO_NOT_USE_experimentalFlags.js",
+    "DO_NOT_USE_experimentalFlags.defaults.js",
     "compiler-runtime.js",
     "jsx-runtime.js",
     "jsx-runtime.react-server.js",
@@ -35,6 +37,8 @@
       "react-server": "./jsx-dev-runtime.react-server.js",
       "default": "./jsx-dev-runtime.js"
     },
+    "./DO_NOT_USE_experimentalFlags": "./DO_NOT_USE_experimentalFlags.js",
+    "./DO_NOT_USE_experimentalFlags.defaults": "./DO_NOT_USE_experimentalFlags.defaults.js",
     "./compiler-runtime": {
       "react-server": "./compiler-runtime.js",
       "default": "./compiler-runtime.js"

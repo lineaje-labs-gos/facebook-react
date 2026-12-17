@@ -119,6 +119,17 @@ const bundles = [
     externals: ['react', 'ReactNativeInternalFeatureFlags'],
   },
 
+  /******* Experimental feature flag defaults *******/
+  {
+    bundleTypes: __EXPERIMENTAL__ ? [NODE_DEV, NODE_PROD] : [],
+    moduleType: ISOMORPHIC,
+    entry: 'react/DO_NOT_USE_experimentalFlags.defaults',
+    global: 'ReactExperimentalFlags',
+    minifyWithProdErrorCodes: false,
+    wrapWithModuleBoundaries: false,
+    externals: [],
+  },
+
   /******* Compiler Runtime *******/
   {
     bundleTypes: [NODE_DEV, NODE_PROD, NODE_PROFILING],

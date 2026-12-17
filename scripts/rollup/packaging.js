@@ -168,6 +168,12 @@ for (const bundle of Bundles.bundles) {
   }
 }
 
+// The host entry forwards to the defaults and ships in the same channels.
+entryPointsToHasBundle.set(
+  'react/DO_NOT_USE_experimentalFlags',
+  entryPointsToHasBundle.get('react/DO_NOT_USE_experimentalFlags.defaults')
+);
+
 function filterOutEntrypoints(name) {
   // Remove entry point files that are not built in this configuration.
   let jsonPath = `build/node_modules/${name}/package.json`;
