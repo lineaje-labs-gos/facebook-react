@@ -7,6 +7,8 @@
  * @flow strict
  */
 
+export * from 'react/DO_NOT_USE_experimentalFlags';
+
 // -----------------------------------------------------------------------------
 // Land or remove (zero effort)
 //
@@ -74,56 +76,9 @@ export const enableYieldingBeforePassive: boolean = false;
 // Experiment to intentionally yield less to block high framerate animations.
 export const enableThrottledScheduling: boolean = false;
 
-export const enableLegacyCache = __EXPERIMENTAL__;
-
-export const enableAsyncIterableChildren = __EXPERIMENTAL__;
-
-// Support thenables with status 'pending_weak' in Flight. A weak-pending
-// thenable doesn't keep the stream open; if it resolves before the stream
-// closes for other reasons, its value is emitted, otherwise its reference is
-// left unfulfilled.
-export const enableFlightWeakThenables = __EXPERIMENTAL__;
-
-// Let a Flight Client in the same process read a Flight render directly,
-// through a tee created with `createTee` and passed to the server, instead of
-// parsing the bytes.
-export const enableFlightTee = __EXPERIMENTAL__;
-
-// Support Server References that point to objects (including Promises), not
-// just functions. On the server the reference is the real object; on the
-// client it's an opaque handle that can only be passed back to the server,
-// where it resolves via the manifest.
-export const enableFlightObjectReferences = __EXPERIMENTAL__;
-
-// Track metadata such as cache lifetimes and tags during a Flight render.
-export const enableFlightLedgers = __EXPERIMENTAL__;
-
-export const enableTaint = __EXPERIMENTAL__;
-
 export const enableViewTransition: boolean = true;
 
-export const enableViewTransitionParentEnterExit = __EXPERIMENTAL__;
-
-export const enableGestureTransition = __EXPERIMENTAL__;
-
-export const enableScrollEndPolyfill = __EXPERIMENTAL__;
-
 export const enableSuspenseyImages: boolean = false;
-
-export const enableFizzBlockingRender = __EXPERIMENTAL__; // rel="expect"
-
-export const enableSrcObject = __EXPERIMENTAL__;
-
-export const enableHydrationChangeEvent = __EXPERIMENTAL__;
-
-export const enableDefaultTransitionIndicator = __EXPERIMENTAL__;
-
-// Allows configuring the Suspense fallback throttle with a root option
-// (`unstable_suspenseThrottle`) and per boundary with `<Suspense
-// unstable_throttle={ms}>`.
-export const enableSuspenseThrottleConfig = __EXPERIMENTAL__;
-
-export const enableOptimisticKey = __EXPERIMENTAL__;
 
 /**
  * Switches Fiber creation to a simple object instead of a constructor.
@@ -138,15 +93,8 @@ export const enableLegacyHidden: boolean = false;
 // Enables unstable_avoidThisFallback feature in Fiber
 export const enableSuspenseAvoidThisFallback: boolean = false;
 
-export const enableCPUSuspense = __EXPERIMENTAL__;
-
 // Test this at Meta before enabling.
 export const enableNoCloningMemoCache: boolean = false;
-
-// Test in www before enabling in open source.
-// Enables DOM-server to stream its instruction set as data-attributes
-// (handled with an MutationObserver) instead of inline-scripts
-export const enableFizzExternalRuntime = __EXPERIMENTAL__;
 
 export const alwaysThrottleRetries: boolean = true;
 

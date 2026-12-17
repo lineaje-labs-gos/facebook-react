@@ -33,6 +33,11 @@ const packages = readdirSync(packagesRoot).filter(dir => {
 
 // Create a module map to point React packages to the build output
 const moduleNameMapper = {};
+// Stable packages omit the experimental entry. Source test gates still read it.
+if (process.env.RELEASE_CHANNEL === 'stable') {
+  moduleNameMapper['^react/DO_NOT_USE_experimentalFlags$'] =
+    '<rootDir>/packages/shared/forks/ReactFeatureFlags.experimental.js';
+}
 
 // Allow bundle tests to read (but not write!) default feature flags.
 // This lets us determine whether we're running in different modes

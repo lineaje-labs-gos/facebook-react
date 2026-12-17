@@ -103,6 +103,7 @@ function getReactFeatureFlagsMajor() {
   const parent = module.parent;
   const m = new Module(virtualName, parent);
   m.filename = virtualName;
+  m.paths = module.paths;
 
   m._compile(fileContent, virtualName);
 

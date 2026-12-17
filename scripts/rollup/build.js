@@ -670,6 +670,10 @@ async function createBundle(bundle, bundleType) {
       propertyReadSideEffects: false,
     },
     external(id) {
+      // Stable bundles inline false constants even when React is a peer.
+      if (id === 'react/DO_NOT_USE_experimentalFlags') {
+        return __EXPERIMENTAL__ && bundleType !== BROWSER_SCRIPT;
+      }
       const containsThisModule = pkg => id === pkg || id.startsWith(pkg + '/');
       const isProvidedByDependency = externals.some(containsThisModule);
       if (isProvidedByDependency) {
